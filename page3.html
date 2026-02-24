@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكيد الطلب - NAFTAL PNEUS</title>
+<style>
+input, select {
+    width:100%; 
+    padding:20px; 
+    margin:12px 0; 
+    font-size:18px; 
+    border-radius:12px; 
+    border:5px solid #D30000; /* لون أحمر نفطال */
+    box-shadow: 0 2px 3px rgba(03,0,055,0.2); /* ظل خفيف يعطي عمق */
+}
+input[type="radio"] {
+    width: 25px;   /* عرض الدائرة */
+    height: 15px;  /* ارتفاع الدائرة */
+    accent-color: #d40000; /* لون النقطة عند الاختيار */
+    cursor: pointer;
+}
+.payment-options {
+    display: none; 
+    margin-top: 15px; 
+    text-align: right; 
+    background: #f8f8f8; 
+    padding: 15px; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.payment-options label {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 5px 12px;
+    margin: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 0px solid #ccc;
+    transition: 0.3s;
+}
+
+.payment-options label:hover {
+    background: #199130;
+    color: #fff;
+}
+
+.payment-options input[type="radio"] {
+    margin-right: 10px;
+}
+body { font-family: 'Cairo', sans-serif; background:#f4f4f4; margin:0; text-align:center;}
+.container { background:white; margin:30px auto; padding:30px; border-radius:15px; max-width:600l0px; box-shadow:0 0 200px rgba(0,0,6,0.2);}
+h2 {color:#000; margin-bottom:20px;}
+select,input {width:90%; padding:12px; margin:10px 0; font-size:16px; border-radius:8px; border:1px solid #ccc;}
+.alert {color:#d40000; font-weight:bold; margin:10px 0;}
+.wheel-list {margin-top:15px;}
+.wheel-item {padding:10px; margin:5px 0; border-radius:8px; cursor:pointer; color:#fff;}
+.available { background-color:#28a745; } 
+.unavailable { background-color:#dc3545; } 
+.payment-options {display:none; margin-top:15px; text-align:right;}
+.payment-options label {display:block; margin:5px 0; cursor:pointer;}
+button {background:#d40000; color:white; padding:12px 25px; border:none; border-radius:8px; font-size:30px; cursor:pointer; margin-top:20px; transition:0.3s;}
+button:hover {background:#D04400;}
+.footer {background:black; color:white; padding:15px; margin-top:30px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>تأكيد الطلب</h2>
+
+<label for="wheelType">اختر نوع العجلة:</label>
+<select id="wheelType">
+<option value="">-- اختر الحجم --</option>
+<option value="R13">R13</option>
+<option value="R14">R14</option>
+<option value="R15">R15</option>
+<option value="R16">R16</option>
+<option value="R17">R17</option>
+<option value="R18">R18</option>
+<option value="R19">R19</option>
+<option value="R20">R20</option>
+<option value="SUV">SUV / 4x4</option>
+</select>
+
+<div class="wheel-list" id="wheelList"></div>
+
+<div class="customer-info" id="customerInfo">
+<h2>معلومات الزبون</h2>
+<input type="text" id="name" placeholder="الاسم الكامل" required maxlength="50"><br>
+<input type="text" id="address" placeholder="العنوان الكامل" required maxlength="100"><br>
+<input type="text" id="state" placeholder="الولاية" required maxlength="50"><br>
+<input type="number" id="phone" placeholder="رقم الهاتف" required oninput="this.value=this.value.slice(0,10)"><br>
+<input type="number" id="idCard" placeholder="رقم البطاقة الرمادية" required><br>
+<input type="email" id="email" placeholder="البريد الإلكتروني" required><br>
+<label for="quantity">الكمية (حد أقصى 4):</label>
+<input type="number" id="quantity" min="1" max="4" value="1"><br>
+
+<label for="deliveryMethod">اختر طريقة الاستلام:</label>
+<select id="deliveryMethod">
+<option value="">-- اختر طريقة الاستلام --</option>
+<option value="tizi">الاستلام في نقطة بيع نفطال ولاية تيزي وزو</option>
+<option value="bouira">الاستلام في نقطة بيع نفطال ولاية البويرة</option>
+<option value="algiers">الاستلام في نقطة بيع نفطال ولاية الجزائر العاصمة</option>
+<option value="home">الاستلام في المنزل - الدفع الالكتروني</option>
+</select>
+<div id="deliveryAlert" class="alert"></div>
+
+<div id="paymentOptions" class="payment-options">
+<p>اختر طريقة الدفع:</p>
+<label><input type="radio" name="payment" value="mastercard"> بطاقة ماستر كارد💳</label>
+<label><input type="radio" name="payment" value="baridimob"> البطاقة الذهبية 💳</label>
+</div>
+
+</div>
+
+<button id="orderBtn">اطلب الآن</button>
+<div id="message" class="success"></div>
+</div>
+
+<div class="footer">
+للتواصل والاستفسارات: 📧 <a href="mailto:contact.naftal.spa@gmail.com" style="color:#FFD700;text-decoration:none;">contact.naftal.spa@gmail.com</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){ emailjs.init("Kh-VZ_rGskUenQ9QC"); })();
+
+const wheelsData = {
+  "R13":[
+    {name:"155/70 R13", price:"9.800 دج", available:true},
+    {name:"165/70 R13", price:"10.200 دج", available:true}
+  ],
+  "R14":[
+    {name:"165/65 R14", price:"10.700 دج", available:true},
+    {name:"165/70 R14", price:"10.900 دج", available:true},
+    {name:"175/65 R14", price:"10.900 دج", available:true},
+    {name:"185/60 R14", price:"11.500 دج", available:false},
+    {name:"185/65 R14", price:"11.900 دج", available:true}
+  ],
+  "R15":[
+    {name:"185/55 R15", price:"13.200 دج", available:true},
+    {name:"185/60 R15", price:"13.500 دج", available:true},
+    {name:"185/65 R15", price:"13.700 دج", available:true},
+    {name:"195/60 R15", price:"15.000 دج", available:true},
+    {name:"195/65 R15", price:"13.900 دج", available:false},
+    {name:"205/60 R15", price:"15.800 دج", available:true}
+  ],
+  "R16":[
+    {name:"205/55 R16", price:"16.500 دج", available:true},
+    {name:"205/60 R16", price:"17.200 دج", available:true},
+    {name:"215/55 R16", price:"17.800 دج", available:true},
+    {name:"215/60 R16", price:"18.500 دج", available:true},
+    {name:"225/55 R16", price:"19.000 دج", available:true},
+    {name:"215/45 R16", price:"18.000 دج", available:true},
+    {name:"255/70 R16", price:"27.000 دج", available:false}
+  ],
+  "R17":[
+    {name:"205/50 R17", price:"17.800 دج", available:true},
+    {name:"215/50 R17", price:"18.900 دج", available:true},
+    {name:"215/55 R17", price:"19.500 دج", available:true},
+    {name:"225/45 R17", price:"20.200 دج", available:true},
+    {name:"225/50 R17", price:"19.500 دج", available:true},
+    {name:"235/45 R17", price:"21.000 دج", available:true},
+    {name:"265/65 R17", price:"26.300 دج", available:false}
+  ],
+  "R18":[
+    {name:"225/45 R18", price:"23.000 دج", available:true},
+    {name:"235/55 R18", price:"21.000 دج", available:true},
+    {name:"245/45 R18", price:"24.500 دج", available:true},
+    {name:"255/55 R18", price:"25.800 دج", available:true}
+  ],
+  "R19":[
+    {name:"255/40 R19", price:"26.300 دج", available:true},
+    {name:"255/50 R19", price:"26.300 دج", available:true},
+    {name:"275/40 R19", price:"27.400 دج", available:false},
+    {name:"245/45 R19", price:"26.000 دج", available:true}
+  ],
+  "R20":[
+    {name:"255/45 R20", price:"29.500 دج", available:true},
+    {name:"275/45 R20", price:"31.000 دج", available:true},
+    {name:"285/50 R20", price:"33.000 دج", available:false}
+  ],
+  "SUV":[
+    {name:"225/70 R16", price:"23.500 دج", available:true},
+    {name:"235/70 R16", price:"25.000 دج", available:true},
+    {name:"255/70 R16", price:"27.000 دج", available:false},
+    {name:"265/65 R17", price:"26.300 دج", available:true},
+    {name:"235/65 R17", price:"24.800 دج", available:true},
+    {name:"245/65 R17", price:"25.900 دج", available:true}
+  ]
+};
+// أضف باقي العجلات كما تريد...
+const wheelTypeSelect = document.getElementById('wheelType');
+const wheelListDiv = document.getElementById('wheelList');
+const customerInfoDiv = document.getElementById('customerInfo');
+const deliveryMethod = document.getElementById("deliveryMethod");
+const paymentDiv = document.getElementById("paymentOptions");
+const deliveryAlert = document.getElementById("deliveryAlert");
+
+wheelTypeSelect.addEventListener('change', function(){
+    const size = this.value;
+    wheelListDiv.innerHTML = '';
+    if(size && wheelsData[size]){
+        wheelsData[size].forEach(wheel=>{
+            const div = document.createElement('div');
+            div.classList.add('wheel-item', wheel.available ? 'available':'unavailable');
+            div.textContent = `${wheel.name} – ${wheel.price} – ${wheel.available?'متوفر ':'غير متوفر '}`;
+            div.addEventListener('click', function(){
+                if(!wheel.available){ alert('هذه العجلة غير متوفرة'); return; }
+                wheelListDiv.innerHTML = '';
+                const selectedDiv = document.createElement('div');
+                selectedDiv.classList.add('wheel-item','available');
+                selectedDiv.textContent = `${wheel.name} – ${wheel.price} – متوفر `;
+                wheelListDiv.appendChild(selectedDiv);
+                customerInfoDiv.style.display='block';
+            });
+            wheelListDiv.appendChild(div);
+        });
+    }
+});
+
+deliveryMethod.addEventListener('change', function(){
+    paymentDiv.style.display='none';
+    deliveryAlert.innerHTML='';
+    if(this.value==='home'){
+        paymentDiv.style.display='block';
+        deliveryAlert.innerHTML='⚠️ التوصيل يشمل رسوم دفع إضافية.';
+    }
+});
+
+document.getElementById("orderBtn").addEventListener('click', function(){
+    const name = document.getElementById("name").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const state = document.getElementById("state").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const idCard = document.getElementById("idCard").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const quantity = document.getElementById("quantity").value;
+    const wheel = wheelListDiv.querySelector('.wheel-item') ? wheelListDiv.querySelector('.wheel-item').textContent : '';
+    const delivery = deliveryMethod.value;
+    const payment = document.querySelector('input[name="payment"]:checked') ? document.querySelector('input[name="payment"]:checked').value : 'غير مطبق';
+
+    if(!name||!address||!state||!phone||!idCard||!email||!wheel||!delivery){
+        alert('يرجى ملء جميع المعلومات وإختيار العجلة وطريقة الاستلام.');
+        return;
+    }
+    if(quantity<1 || quantity>4){
+        alert('الكمية يجب أن تكون بين 1 و 4');
+        return;
+    }
+
+    const templateParams = {
+        from_name: name,
+        email: email,
+        phone: phone,
+        address: address,
+        state: state,
+        id_card: idCard,
+        wheel: `${wheel} – الكمية: ${quantity}`,
+        delivery: delivery,
+        payment: payment
+    };
+
+    emailjs.send("service_89j7u0j","template_pummjvq",templateParams)
+    .then(function(response){
+        alert('تم إرسال الطلب بنجاح! ستتلقى الشركة بياناتك للرد.');
+        location.reload();
+    }, function(error){
+        alert('حدث خطأ أثناء إرسال الطلب، حاول لاحقًا.');
+        console.log(error);
+    });
+});
+</script>
+
+</body>
+</html>

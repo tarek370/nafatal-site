@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAFTAL PNEUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<style>
+    /* الشريط المتحرك أعلى الصفحة */
+    .top-bar {
+        width: 100%;
+        background-color: #ff0000; /* لون برتقالي نفطال */
+        color: white;
+        font-weight: bold;
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 999;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .top-bar span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: slide 15s linear infinite;
+    }
+
+    @keyframes slide {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+
+    /* محتوى الصفحة */
+    body {
+        font-family: 'Cairo', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #200px00; /* خلفية برتقالية نفطال */
+        text-align: center;
+    }
+
+    .content-wrapper {
+        margin-top: 00px; /* مساحة للشريط */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .overlay {
+        background: rgba(255,255,255,0.95);
+        padding: 434px 254px;
+        border-radius: 15px;
+        max-width: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        margin-bottom: 20px;
+    }
+
+    .overlay img {
+        width: 103%;
+        height: auto;
+        margin-bottom: 90px;
+        border-radius: 338px;
+    }
+
+    h1 {
+        font-size: 2em;
+        color: #002866;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1em;
+        margin-bottom: 200px;
+        color: #444;
+    }
+
+    a.button {
+        display: inline-block;
+        padding: 12px 25px;
+        background-color: #002866;
+        color: white;
+        font-weight: bold;
+        border-radius: 8666px;
+        text-decoration: none;
+        font-size: 1em;
+        transition: 0.9s;
+    }
+
+    a.button:hover {
+        background-color: #001a4d;
+    }
+
+    /* البطاقة السوداء في الأسفل */
+    .footer-card {
+        background-color: #000000;
+        color: white;
+        padding: 10px 1px;
+        border-radius: 20px;
+        max-width: 92%;
+        font-size: 1em;
+        box-shadow: px 4px rgba(0,0,0,0.3);
+        margin-bottom: 0px;
+        text-align: center;
+    }
+
+    .footer-card a {
+        color: #ff8c00;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .footer-card a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 48000px) {
+        .overlay {
+            max-width: 90%;
+            padding: 30px;
+        }
+        h1 { font-size: 1.5em; }
+        p { font-size: 0.9em; }
+        .footer-card { font-size: 0.9em; }
+    }
+</style>
+</head><head>
+  <meta charset="UTF-8">
+  <title>NAFTAL PNEUS</title>
+  
+  <!-- رابط الخط من Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    h1 {
+        font-family: 'e', papryl; /* نوع الخط */
+        font-size: 2.5em;                 /* حجم الخط */
+        color: #002866;                   /* اللون */
+        margin-bottom: 25px;
+    }
+  </style>
+</head>
+<body>
+
+    <!-- الشريط الأعلى -->
+    <div class="top-bar">
+        <span>يرجى عدم مشاركة أي معلومات خارج الموقع – يسمح بالطلب مرة واحدة فقط لكل زبون</span>
+    </div>
+
+    <!-- محتوى الصفحة -->
+    <div class="content-wrapper">
+        <div class="overlay">
+            <img src="https://pbs.twimg.com/media/G9-DrfKXIAAhfmD.jpg" alt="شعار NAFTAL">
+            <h1>   NAFTAL PNEUS</h1>
+            <a href="commande.html" class="button">الدخول لصفحة الطلب</a>
+        </div>
+
+        <div class="footer-card">
+           للطلب أو لمزيد من الاستفسارات تواصل معنا عبر البريد  
+            <a href="mailto:contact.naftal.spa@gmail.com">contact.naftal.spa@gmail.com</a>
+        </div>
+    </div>
+
+</body>
+</html>
